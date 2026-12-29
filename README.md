@@ -9,7 +9,7 @@
 
 Pass a prompt to `scrape_conversation`. The response contains Markdown, so you can keep headings and code blocks when saving the conversation.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-chatgpt) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/chatgpt-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-chatgpt) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/chatgpt-scraper.md)
 
 ## Choose a function
 
@@ -31,6 +31,16 @@ poetry run python run.py scrape_conversation '{"prompt": "PROMPT"}'
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+### `scrape_conversation`
+
+The result is a JSON string containing the Markdown answer.
+
+```json
+{"type": "string"}
+```
 
 ## Source
 
